@@ -178,3 +178,44 @@ document.querySelectorAll('.pcard').forEach(card => {
     card.style.setProperty('--my', `${e.clientY - r.top}px`);
   });
 });
+
+// Circle text rings: place every letter ourselves so the words close the circle exactly
+// (textPath length fitting is unreliable, and iPhones drop the overflowing letters)
+document.querySelectorAll('svg textPath').forEach(async tp => {
+  const text = tp.parentNode, svg = text.ownerSVGElement;
+  const path = svg.querySelector(tp.getAttribute('href'));
+  const [cx, cy, r] = (() => {
+    const [mx, my, dx] = path.getAttribute('d').match(/-?\d+(\.\d+)?/g).map(Number);
+    return [mx, my, Math.abs(dx)];
+  })();
+  const css = getComputedStyle(text);
+  let size = parseFloat(css.fontSize);
+  const font = `${css.fontWeight} ${size}px ${css.fontFamily}`;
+  const chars = [...(tp.textContent.trim() + ' ')];
+  try { await document.fonts.load(font, chars.join('')); } catch (e) { /* use fallback metrics */ }
+  const ctx = document.createElement('canvas').getContext('2d');
+  ctx.font = font;
+  let widths = chars.map(c => ctx.measureText(c).width);
+  const total = widths.reduce((a, b) => a + b, 0), round = 2 * Math.PI * r, minGap = size * .08;
+  const scale = Math.min(1, round / (total + chars.length * minGap));
+  size *= scale;
+  widths = widths.map(w => w * scale);
+  const gap = (round - total * scale) / chars.length;
+  const group = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+  let pos = 0;
+  chars.forEach((c, i) => {
+    const mid = pos + widths[i] / 2;
+    pos += widths[i] + gap;
+    if (c === ' ') return;
+    const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    t.textContent = c;
+    t.setAttribute('x', cx);
+    t.setAttribute('y', cy - r);
+    t.setAttribute('text-anchor', 'middle');
+    t.setAttribute('transform', `rotate(${mid / round * 360 - 90} ${cx} ${cy})`);
+    t.style.fontSize = `${size}px`;
+    t.style.letterSpacing = '0';
+    group.appendChild(t);
+  });
+  text.replaceWith(group);
+});

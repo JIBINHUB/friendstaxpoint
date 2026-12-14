@@ -941,20 +941,18 @@ picture { display: contents; }
 
 /* ---------- Header logo: small icon in a coin-flipping circle ---------- */
 .header .logo img {
-  width: 36px; height: 36px; padding: 6px; box-sizing: border-box; object-fit: contain;
-  border-radius: 50%; background: linear-gradient(145deg, #eaf3ff, #ffffff); border: 1px solid #dbeafe;
-  box-shadow: 0 2px 6px rgba(22, 120, 251, .14);
-  transform-style: preserve-3d; backface-visibility: visible;
+  width: 36px; height: 36px; object-fit: contain;
   animation: coinFlip 5s cubic-bezier(.45, .05, .25, 1) infinite;
 }
 @keyframes coinFlip {
-  0%, 62%  { transform: perspective(420px) rotateY(0deg); }
-  82%      { transform: perspective(420px) rotateY(180deg); }
-  100%     { transform: perspective(420px) rotateY(360deg); }
+  0%, 68% { transform: perspective(420px) rotateY(0deg); }
+  80% { transform: perspective(420px) rotateY(90deg); }
+  80.01% { transform: perspective(420px) rotateY(-90deg); }
+  92%, 100% { transform: perspective(420px) rotateY(0deg); }
 }
 .header .logo:hover img { animation-play-state: paused; transform: perspective(420px) rotateY(0deg) scale(1.08); transition: transform .4s var(--ease); }
 @media (max-width: 640px) {
-  .header .logo img { width: 32px; height: 32px; padding: 7px; }
+  .header .logo img { width: 32px; height: 32px; }
 }
 @media (prefers-reduced-motion: reduce) { .header .logo img { animation: none; } }
 
@@ -1274,4 +1272,58 @@ a.credit:hover { transform: translateY(-2px); box-shadow: 0 22px 40px -18px rgba
 @media (max-width: 640px) {
   .chip { padding: 8px 16px 8px 11px; gap: 8px; }
   .chip--b { padding: 8px 16px; }
+}
+
+/* ---------- "Who we serve": blue-violet glow with solid white icons ---------- */
+#for.for-glow {
+  position: relative; isolation: isolate; margin: 16px 16px 0; padding: 80px 0 120px; border-radius: 32px; overflow: hidden;
+  background: linear-gradient(180deg, #4456fb 0%, #564fff 34%, #6a56ff 58%, #8b7dff 76%, #bdb6ff 89%, #f4f3ff 100%);
+}
+#for.for-glow::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg, rgba(255,255,255,.5), transparent 14%, transparent 86%, rgba(255,255,255,.5)); }
+#for .title, #for .title .navy { color: #fff; }
+#for .label { background: rgba(255,255,255,.16); color: #fff; border: 1px solid rgba(255,255,255,.3); }
+#for .pcard {
+  background: linear-gradient(160deg, rgba(255,255,255,.17), rgba(255,255,255,.05)), rgba(42,30,168,.2);
+  border: 1px solid rgba(255,255,255,.26); box-shadow: inset 0 1px 0 rgba(255,255,255,.22);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+#for .pcard::before, #for .pcard::after { display: none; }
+#for .pcard:hover { border-color: rgba(255,255,255,.6); box-shadow: 0 28px 48px -26px rgba(20,10,110,.65), inset 0 1px 0 rgba(255,255,255,.35); }
+#for .pcard__title, #for .pcard__desc, #for .pcard__hover { color: #fff; }
+#for .pcard__desc { opacity: .9; }
+#for .pcard__icon, #for .pcard:hover .pcard__icon { background: none; border: 0; box-shadow: none; color: #fff; }
+#for .pcard__icon svg { width: 46px; height: 46px; filter: drop-shadow(0 8px 14px rgba(20,10,110,.3)); }
+.solid { overflow: visible; fill: currentColor; stroke: none; }
+@media (max-width: 1024px) {
+  #for .pcard__icon svg { width: 40px; height: 40px; }
+}
+@media (max-width: 640px) {
+  #for.for-glow { margin: 8px 8px 0; padding: 52px 0 84px; border-radius: 24px; }
+  #for .pcard__icon svg { width: 34px; height: 34px; }
+}
+.svc-hero__icon { background: linear-gradient(160deg, #4456fb, #7b66ff); color: #fff; box-shadow: 0 18px 34px -18px rgba(68,86,251,.8); }
+.svc-hero__icon .solid { width: 68px; height: 68px; }
+.solid-rubber .latex-drop { animation: latexDrop 2.6s ease-in infinite; }
+@keyframes latexDrop { 0%, 15% { transform: translateY(-1px); opacity: 0; } 35% { opacity: 1; } 75% { transform: translateY(2.5px); opacity: 1; } 90%, 100% { transform: translateY(3px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .solid-rubber .latex-drop { animation: none; } }
+/* phones: keep the floating tags off the circle text */
+@media (max-width: 640px) {
+  .chip--a { top: auto; bottom: -6px; }
+  .chip--b { top: 0; right: 0; flex-direction: row; align-items: center; gap: 6px; padding: 6px 12px; }
+  .chip--b b { font-size: 13px; }
+}
+
+/* ---------- Enquiry: deadline strip and floating WhatsApp ---------- */
+.deadline { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 12px; padding: 10px 16px; text-align: center; font-size: 14px; background: #fff7e6; color: #6b4200; border-bottom: 1px solid #ffe3ad; }
+.deadline a { display: inline-block; margin: 0; font-weight: 700; color: var(--blue); white-space: nowrap; }
+a.wa-float { position: fixed; right: 18px; bottom: 18px; z-index: 55; display: flex; align-items: center; gap: 9px; height: 52px; padding: 0 20px 0 16px; border-radius: 999px; background: #25d366; color: #fff; font-size: 14.5px; font-weight: 700; box-shadow: 0 14px 30px -10px rgba(18, 120, 60, .6); transition: bottom .35s var(--ease), transform .25s var(--ease); }
+a.wa-float:hover { transform: translateY(-2px); }
+.wa-float .wa-ico { width: 24px; height: 24px; fill: currentColor; stroke: none; }
+.dock.show ~ a.wa-float { bottom: 96px; }
+@media (max-width: 640px) {
+  .deadline { font-size: 12.5px; }
+  a.wa-float { right: 14px; bottom: 14px; width: 52px; padding: 0; justify-content: center; }
+  .wa-float span { display: none; }
+  .dock.show ~ a.wa-float { bottom: 92px; }
 }
