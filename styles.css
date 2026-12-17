@@ -1336,12 +1336,18 @@ a.wa-float:hover { transform: translateY(-2px); }
 }
 /* tags stay readable over the dark suit */
 .hero__right .chip { background-color: rgba(255, 255, 255, .9); }
-/* ---------- Phone hero: larger model, tags placed and stacked like desktop ---------- */
+/* ---------- Phone hero: the desktop composition, scaled down ----------
+   All positions are fractions of the ring diameter, measured from the desktop layout. */
 @media (max-width: 640px) {
-  .hero__right { min-height: 0; padding-top: 0; }
-  .hero__person { width: min(440px, 108%); max-width: none; flex-shrink: 0; transform: translate(-2%, 44px); }
-  .orbit { bottom: 92px; width: 100%; }
-  .chip--a { left: 0; top: 62%; bottom: auto; border-radius: 999px; }
-  .chip--b { right: 0; top: 17%; flex-direction: column; align-items: flex-start; gap: 0; padding: 9px 22px; border-radius: 999px; }
-  .chip--b b { font-size: 17px; }
+  .hero__right { display: block; width: 100%; max-width: 460px; justify-self: center; align-self: start; min-height: 0; aspect-ratio: 1 / 1.01; padding: 0; margin-top: 8px; margin-bottom: -15px; clip-path: inset(-60px -16px 0 -16px); }
+  .hero__right picture { position: static; }
+  .hero__right .orbit { left: 0; top: 0; bottom: auto; width: 100%; transform: none; }
+  .hero__right .hero__person { position: absolute; left: .4%; top: 17.1%; width: 90.4%; max-width: none; height: auto; margin: 0; transform: none; }
+  .hero__right .chip { padding: 7px 14px 7px 8px; gap: 7px; border-radius: 999px; }
+  .hero__right .chip svg { width: 21px; height: 21px; }
+  .hero__right .chip b { font-size: 11.5px; }
+  .hero__right .chip small { font-size: 9px; }
+  .hero__right .chip--a { left: 0; top: 54%; bottom: auto; }
+  .hero__right .chip--b { right: 0; top: 12%; bottom: auto; flex-direction: column; align-items: flex-start; gap: 0; padding: 7px 16px; }
+  .hero__right .chip--b b { font-size: 14px; }
 }
