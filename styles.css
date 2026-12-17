@@ -1336,3 +1336,12 @@ a.wa-float:hover { transform: translateY(-2px); }
 }
 /* tags stay readable over the dark suit */
 .hero__right .chip { background-color: rgba(255, 255, 255, .9); }
+/* ---------- Phone hero: larger model, tags placed and stacked like desktop ---------- */
+@media (max-width: 640px) {
+  .hero__right { min-height: 0; padding-top: 0; }
+  .hero__person { width: min(440px, 108%); max-width: none; flex-shrink: 0; transform: translate(-2%, 44px); }
+  .orbit { bottom: 92px; width: 100%; }
+  .chip--a { left: 0; top: 62%; bottom: auto; border-radius: 999px; }
+  .chip--b { right: 0; top: 17%; flex-direction: column; align-items: flex-start; gap: 0; padding: 9px 22px; border-radius: 999px; }
+  .chip--b b { font-size: 17px; }
+}
