@@ -197,7 +197,8 @@ document.querySelectorAll('svg textPath').forEach(async tp => {
   ctx.font = font;
   let widths = chars.map(c => ctx.measureText(c).width);
   const total = widths.reduce((a, b) => a + b, 0), round = 2 * Math.PI * r, minGap = size * .08;
-  const scale = Math.min(1, round / (total + chars.length * minGap));
+  // size the letters to fill the circle with normal spacing, instead of spreading short text far apart
+  const scale = Math.min(1.25, round / (total + chars.length * Math.max(minGap, size * .16)));
   size *= scale;
   widths = widths.map(w => w * scale);
   const gap = (round - total * scale) / chars.length;

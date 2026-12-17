@@ -132,7 +132,7 @@ svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width:
 @keyframes spin { to { transform: rotate(360deg); } }
 .hero__person {
   position: relative; z-index: 1; width: min(470px, 94%); height: auto; margin-top: 0;
-  transform: translate(8%, 44px); /* face sits at ~42% of the photo; shift so it lines up with the ring centre */
+  transform: translate(-5%, 44px); /* face sits at ~55% of the photo; shift so it lines up with the ring centre */
   filter: drop-shadow(0 1px 1px rgba(16, 24, 40, .12)) drop-shadow(18px 26px 30px rgba(22, 60, 120, .24));
 
 }
@@ -1327,3 +1327,12 @@ a.wa-float:hover { transform: translateY(-2px); }
   .wa-float span { display: none; }
   .dock.show ~ a.wa-float { bottom: 92px; }
 }
+/* ---------- Circle text: nothing sits over the lettering ---------- */
+.spin-badge__gloss { display: none; }
+.spin-badge svg { filter: none; }
+@media (min-width: 641px) and (max-width: 1024px) {
+  .hero__person { width: min(350px, 74%); }
+  .chip--a { top: auto; bottom: -6px; }
+}
+/* tags stay readable over the dark suit */
+.hero__right .chip { background-color: rgba(255, 255, 255, .9); }
